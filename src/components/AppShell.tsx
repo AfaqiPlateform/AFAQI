@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import { Link, useNavigate, useLocation, Outlet } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
-import ChatbotWidget from './ChatbotWidget';
+import afaqiLogo from '../images/logo-afaqi.png';
+import afaqiIcon from '../images/icone.png';
 import {
   Search,
   ChevronLeft,
   ChevronRight,
   GraduationCap,
   LayoutDashboard,
-  Compass,
   Bell,
   Settings,
   LogOut,
@@ -19,7 +19,6 @@ import {
 
 const navItems = [
   { id: 'platform', label: 'Explorer', icon: LayoutDashboard, href: '/platform' },
-  { id: 'map', label: 'Carte', icon: Compass, href: '/platform?view=map' },
   { id: 'simulateur', label: 'Simulateur', icon: Calculator, href: '/simulateur' },
   { id: 'profile', label: 'Profil', icon: Users, href: '/profile' },
 ];
@@ -60,29 +59,19 @@ export default function AppShell() {
         `}
       >
         {/* Logo */}
-        <div
-          className={`flex items-center h-16 px-4 border-b border-white/10 ${
-            sidebarCollapsed ? 'justify-center' : 'justify-between'
-          }`}
-        >
+        <div className="flex items-center justify-center h-16 border-b border-white/10 relative">
           {!sidebarCollapsed ? (
-            <Link
-              to="/"
-              className="text-xl font-bold tracking-tight hover:text-[#cda86b] transition-colors"
-            >
-              Afaqi
+            <Link to="/" className="flex-shrink-0 hover:opacity-80 transition-opacity">
+              <img src={afaqiLogo} alt="Afaqi" className="h-11 w-auto" />
             </Link>
           ) : (
-            <Link
-              to="/"
-              className="text-xl font-bold hover:text-[#cda86b] transition-colors"
-            >
-              A
+            <Link to="/" className="flex-shrink-0 hover:opacity-80 transition-opacity">
+              <img src={afaqiIcon} alt="Afaqi" className="h-9 w-auto" />
             </Link>
           )}
           <button
             onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
-            className="hidden lg:flex items-center justify-center w-7 h-7 rounded-md hover:bg-white/10 transition-colors"
+            className="hidden lg:flex items-center justify-center w-7 h-7 rounded-md hover:bg-white/10 transition-colors absolute right-2"
           >
             {sidebarCollapsed ? (
               <ChevronRight className="w-4 h-4" />
@@ -157,14 +146,21 @@ export default function AppShell() {
           </button>
 
           {/* Page title */}
-          <div className="flex-1">
-            <h2 className="text-lg font-semibold text-gray-900">
+          <div className="flex-1 min-w-0">
+            <h2 className="text-lg font-semibold text-gray-900 truncate">
               {currentPath.startsWith('/profile')
                 ? 'Mon Profil'
                 : currentPath.startsWith('/simulateur')
                 ? 'Simulateur'
-                : 'Explorer'}
+                : 'Explorer les écoles'}
             </h2>
+            <p className="text-xs text-gray-500 hidden sm:block">
+              {currentPath.startsWith('/profile')
+                ? 'Gérez vos informations personnelles'
+                : currentPath.startsWith('/simulateur')
+                ? 'Calculez votre objectif Baccalauréat'
+                : 'Trouvez l\'établissement idéal pour votre parcours'}
+            </p>
           </div>
 
           {/* Actions */}
@@ -188,13 +184,6 @@ export default function AppShell() {
         {/* Page content */}
         <div className="flex-1 overflow-y-auto">
           <Outlet />
-        </div>
-      </div>
-
-      {/* Chatbot FAB */}
-      <div className="fixed z-50 bottom-6 right-6" style={{ pointerEvents: 'none' }}>
-        <div style={{ pointerEvents: 'auto' }}>
-          <ChatbotWidget />
         </div>
       </div>
     </div>

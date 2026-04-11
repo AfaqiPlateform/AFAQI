@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Calculator, RotateCcw, Target, TrendingUp, BookOpen } from 'lucide-react';
+import { useState } from 'react';
+import { Calculator, TrendingUp } from 'lucide-react';
 import SimulatorCard from '../components/SimulatorCard';
 import ResultsDisplay from '../components/ResultsDisplay';
 import ScenarioHistory from '../components/ScenarioHistory';
@@ -112,7 +112,7 @@ const Simulateur: React.FC = () => {
   };
 
   return (
-    <div className="flex-1">
+    <div className="flex-1 overflow-y-auto">
       {/* Toast Notification */}
       <FloatingToast
         message={toast.message}
@@ -122,27 +122,17 @@ const Simulateur: React.FC = () => {
         position={toast.position}
       />
       
-      <div className="bg-gradient-to-br from-blue-50 via-white to-purple-50 py-8">
-        <div className="container mx-auto px-4 max-w-7xl">
-          {/* Header */}
-          <div className="text-center mb-8">
-            <h1 className="text-4xl font-bold text-gray-900 mb-2">
-              Simulateur d'Objectif Baccalauréat
-            </h1>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Découvrez quelle note vous devez obtenir à l'examen national pour atteindre votre objectif
-          </p>
-        </div>
-
+      <div className="p-4 lg:p-6">
+        <div className="max-w-7xl mx-auto">
           {/* Navigation Tabs */}
-          <div className="flex justify-center mb-8">
-            <div className="bg-white rounded-lg p-2 shadow-md">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="bg-white rounded-lg p-1 shadow-sm border border-gray-200 inline-flex">
               <button
                 onClick={() => setActiveTab('simulator')}
-                className={`px-6 py-3 rounded-md font-medium transition-all ${
+                className={`px-4 py-2 rounded-md text-sm font-medium transition-all ${
                   activeTab === 'simulator'
-                    ? 'bg-[#cda86b] text-white shadow-md'
-                    : 'text-gray-600 hover:text-[#cda86b]'
+                    ? 'bg-[#004235] text-white shadow-sm'
+                    : 'text-gray-600 hover:text-[#004235]'
                 }`}
               >
                 <Calculator className="w-4 h-4 inline mr-2" />
@@ -150,10 +140,10 @@ const Simulateur: React.FC = () => {
               </button>
               <button
                 onClick={() => setActiveTab('history')}
-                className={`px-6 py-3 rounded-md font-medium transition-all ${
+                className={`px-4 py-2 rounded-md text-sm font-medium transition-all ${
                   activeTab === 'history'
-                    ? 'bg-[#cda86b] text-white shadow-md'
-                    : 'text-gray-600 hover:text-[#cda86b]'
+                    ? 'bg-[#004235] text-white shadow-sm'
+                    : 'text-gray-600 hover:text-[#004235]'
                 }`}
               >
                 <TrendingUp className="w-4 h-4 inline mr-2" />
@@ -191,25 +181,15 @@ const Simulateur: React.FC = () => {
               </div>
             </div>
 
-            {/* Comment ça marche - Minimalistic & Full Width */}
-            <div className="w-full">
-              <div className="py-8 px-6">
-                <div className="max-w-6xl mx-auto">
-                  <h3 className="text-lg font-semibold text-gray-700 text-center mb-6">
-                    Comment ça marche ?
-                  </h3>
-                  
-                  <div className="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-8">
-                    {/* Formula */}
-                    <div className="text-center md:text-left">
-                      <div className="bg-gray-100 rounded-lg px-6 py-4">
-                        <p className="text-gray-700 text-sm font-medium">
-                          Moyenne = Régional × 25% + Contrôle × 25% + National × 50%
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+            {/* Comment ça marche */}
+            <div className="mt-6 p-4 bg-white rounded-xl border border-gray-200">
+              <h3 className="text-sm font-semibold text-gray-700 mb-3">
+                Comment ça marche ?
+              </h3>
+              <div className="bg-gray-50 rounded-lg px-4 py-3">
+                <p className="text-gray-600 text-sm">
+                  Moyenne = Régional × 25% + Contrôle × 25% + National × 50%
+                </p>
               </div>
             </div>
           </>

@@ -6,6 +6,7 @@ import { TestimonialsColumn } from '../components/ui/testimonials-columns-1';
 import univ1Image from '../images/univ1.jpg';
 import univ2Image from '../images/univ2.jpg';
 import heroImage from '../images/hero.png';
+import afaqiLogo from '../images/logo-afaqi-wbg.png';
 import logo1 from '../logos/logo1.png';
 import logo2 from '../logos/logo2.png';
 import logo3 from '../logos/logo3.png';
@@ -176,12 +177,9 @@ const LandingPage = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center">
-              <div className="flex-shrink-0 flex flex-col items-start">
-                <span className="text-2xl font-bold text-[#004235]">
-                  Afaqi
-                </span>
-                <span className="mt-1 text-xs italic text-gray-500">powered by Tawjeeh</span>
-              </div>
+              <a href="#" className="flex-shrink-0">
+                <img src={afaqiLogo} alt="Afaqi" className="h-12 w-auto" />
+              </a>
             </div>
 
             {/* Desktop Menu */}
