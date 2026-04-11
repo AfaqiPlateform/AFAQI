@@ -108,7 +108,7 @@ const LandingPage = () => {
       role: "Parent d'élève",
     },
     {
-      text: "Le chatbot IA m'a donné des recommandations personnalisées qui m'ont vraiment aidé dans mon choix. Impressionnant !",
+      text: "Le simulateur de notes m'a permis de connaître exactement le seuil à atteindre. Un outil indispensable pour bien préparer son bac !",
       image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=80&h=80&fit=crop&crop=face",
       name: "Hajar Benjelloun",
       role: "Bachelière Sciences Math",
@@ -523,7 +523,6 @@ const LandingPage = () => {
                       {[
                         "Recommandations IA illimitées et personnalisées",
                         "Filtres avancés (notes, coût, satisfaction)",
-                        "Chatbot intelligent personnalisé",
                         "Gestion de listes de favoris multiples",
                         "Rappels SMS et email des échéances",
                         "Alertes bourses et places en temps réel",
