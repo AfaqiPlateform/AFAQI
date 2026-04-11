@@ -2,8 +2,9 @@
 // Fetches schools, programs and thresholds from the FastAPI backend.
 // No static fallback — the database is the single source of truth.
 
-import axios from 'axios';
+import axios, { AxiosError } from 'axios';
 import type { School } from '../types/school';
+import { supabase } from './supabase';
 
 // ─── Config ──────────────────────────────────────────────────────────────────
 
@@ -14,6 +15,45 @@ const api = axios.create({
   timeout: 10_000,
   headers: { 'Content-Type': 'application/json' },
 });
+
+// ─── Request interceptor — attach Supabase JWT ───────────────────────────────
+
+api.interceptors.request.use(async (config) => {
+  const { data: { session } } = await supabase.auth.getSession();
+  if (session?.access_token) {
+    config.headers.Authorization = `Bearer ${session.access_token}`;
+  }
+  return config;
+});
+
+// ─── Response interceptor — centralised error handling ───────────────────────
+
+api.interceptors.response.use(
+  (response) => response,
+  (error: AxiosError) => {
+    if (!error.response) {
+      // Network / timeout — backend unreachable
+      console.error('[API] Network error — backend unreachable');
+      return Promise.reject(new Error('Le serveur est inaccessible. Vérifiez votre connexion.'));
+    }
+
+    const { status } = error.response;
+
+    if (status === 401) {
+      console.warn('[API] 401 — session expirée ou token invalide');
+      return Promise.reject(new Error('Session expirée. Reconnectez-vous.'));
+    }
+
+    if (status >= 500) {
+      console.error('[API] Erreur serveur (%d)', status);
+      return Promise.reject(new Error('Erreur serveur. Réessayez dans quelques instants.'));
+    }
+
+    // 4xx autres (400, 404, 422…) — on laisse remonter tel quel
+    // pour que les appelants gèrent leur cas spécifique
+    return Promise.reject(error);
+  }
+);
 
 // ─── Backend response types (match FastAPI schemas) ──────────────────────────
 

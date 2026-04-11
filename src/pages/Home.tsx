@@ -180,7 +180,7 @@ const LandingPage = () => {
               <a href="#" className="flex-shrink-0">
                 <img src={afaqiLogo} alt="Afaqi" className="h-12 w-auto" />
               </a>
-            </div>
+            </div>  
 
             {/* Desktop Menu */}
             <div className="hidden md:block">
