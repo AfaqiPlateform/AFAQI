@@ -1,3 +1,4 @@
+import {required} from '../lib/orientation';
 import React from 'react';
 import { Trophy, AlertCircle, CheckCircle, TrendingUp } from 'lucide-react';
 
@@ -21,16 +22,7 @@ const ResultsDisplay: React.FC<ResultsDisplayProps> = ({ notes }) => {
     return { label: 'Insuffisant', color: 'text-red-600', bg: 'bg-red-50' };
   };
 
-  const getRequiredNational = () => {
-    if (notes.moyenne && notes.regional && notes.controleContinue) {
-      const required = (notes.moyenne - (notes.regional * 0.25 + notes.controleContinue * 0.25)) / 0.5;
-      return Math.round(required * 100) / 100;
-    }
-    return null;
-  };
-
-  const requiredNational = getRequiredNational();
-
+  const requiredNational = required(notes.moyenne,notes.regional,notes.controleContinue);
   return (
     <div className="h-full">
       <div className="bg-gray-50/80 rounded-xl shadow-lg h-full flex flex-col">

@@ -1,3 +1,5 @@
+import {readHistory,saveHistory} from '../lib/history';
+import {useAuth} from '../contexts/AuthContext';
 import { useState } from 'react';
 import { Calculator, TrendingUp } from 'lucide-react';
 import SimulatorCard from '../components/SimulatorCard';
@@ -21,7 +23,8 @@ interface Scenario {
   type: 'reverse';
 }
 
-const Simulateur: React.FC = () => {
+const Simulateur = () => { const {user}=useAuth(); const id=user?.id || "guest"; return <CalculatorPage key={id} storageKey={"afaqi.scenarios.v1."+id}/> };
+function CalculatorPage({storageKey}:{storageKey:string}) {
   const [notes, setNotes] = useState<BacNotes>({
     regional: null,
     controleContinue: null,
@@ -29,7 +32,8 @@ const Simulateur: React.FC = () => {
     moyenne: null
   });
   
-  const [scenarios, setScenarios] = useState<Scenario[]>([]);
+  const [scenarios, setScenarios] = useState<Scenario[]>(()=>{try{return readHistory(storageKey)}catch{return []}});
+  function persist(change:(rows:Scenario[])=>Scenario[]){try{setScenarios(saveHistory(storageKey,change))}catch{setToast({message:"Historique indisponible sur cet appareil",type:"error",show:true,position:{x:25,y:80}})}}
   const [activeTab, setActiveTab] = useState<'simulator' | 'history'>('simulator');
   const [toast, setToast] = useState<{
     message: string;
@@ -67,7 +71,7 @@ const Simulateur: React.FC = () => {
         result: notes.moyenne,
         type: 'reverse'
       };
-      setScenarios(prev => [scenario, ...prev].slice(0, 10)); // Garder les 10 derniers
+      persist(prev => [scenario, ...prev].slice(0, 10)); // Garder les 10 derniers
       
       // This will be handled by the button click handler
     } else {
@@ -99,7 +103,7 @@ const Simulateur: React.FC = () => {
   };
 
   const handleDeleteScenario = (id: string) => {
-    setScenarios(prev => prev.filter(scenario => scenario.id !== id));
+    persist(prev => prev.filter(scenario => scenario.id !== id));
   };
 
   const resetCalculator = () => {
@@ -194,7 +198,7 @@ const Simulateur: React.FC = () => {
             </div>
           </>
         ) : (
-          <ScenarioHistory scenarios={scenarios} onLoadScenario={setNotes} onDeleteScenario={handleDeleteScenario} />
+          <ScenarioHistory scenarios={scenarios} onLoadScenario={s=>{setNotes(s);setActiveTab("simulator")}} onDeleteScenario={handleDeleteScenario} />
         )}
         </div>
       </div>

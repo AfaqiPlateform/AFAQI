@@ -1,3 +1,4 @@
+import {latestThresholds} from './orientation';
 // ─── Backend API client for AFAQI ──────────────────────────────────────────
 // Fetches schools, programs and thresholds from the FastAPI backend.
 // No static fallback — the database is the single source of truth.
@@ -108,23 +109,12 @@ function mapBackendToFrontend(
   // Build seuilEntree from thresholds
   let seuilEntree: number | 'NA' | { [bacType: string]: number } = 'NA';
   if (school.thresholds && school.thresholds.length > 0) {
-    // Group thresholds by bac_type, pick latest year per type
     const byBac: Record<string, number> = {};
-    for (const t of school.thresholds) {
-      if (t.bac_type && t.threshold != null) {
-        // If multiple years exist for same bac_type, keep the latest
-        const existing = byBac[t.bac_type];
-        if (existing === undefined || t.threshold > 0) {
-          byBac[t.bac_type] = t.threshold;
-        }
-      }
+    const rows = latestThresholds(school.thresholds);
+    for (const row of rows) {
+      if (row.bac_type && row.threshold != null && rows.filter(t=>t.bac_type===row.bac_type).length===1) byBac[row.bac_type]=row.threshold;
     }
-    const entries = Object.entries(byBac);
-    if (entries.length === 1) {
-      seuilEntree = entries[0][1];
-    } else if (entries.length > 1) {
-      seuilEntree = byBac;
-    }
+    if (Object.keys(byBac).length) seuilEntree=byBac;
   }
 
   // Build bacTypes from thresholds
