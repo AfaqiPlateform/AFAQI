@@ -4,7 +4,7 @@ export interface School {
   name: string;
   type: string;
   city: string;
-  coordinates: [number, number];
+  coordinates: [number, number] | null;
   students: number;
   phone: string;
   email: string;

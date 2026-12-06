@@ -1,0 +1,363 @@
+.aq {
+  --ink: #173e33;
+  --edge: #dce2db;
+  background: #fbfcf8;
+  color: var(--ink);
+  min-height: 100vh;
+  font:
+    16px/1.5 Arial,
+    sans-serif;
+}
+.aq .wrap {
+  max-width: 1216px;
+  width: 90%;
+  margin: auto;
+}
+.aq header {
+  background: #fff;
+  border-bottom: 1px solid var(--edge);
+}
+.aq .bar,
+.aq nav,
+.aq .brand,
+.aq .plan,
+.aq .cap,
+.aq .actions,
+.aq .actions a,
+.aq .actions button,
+.aq small,
+.aq .sectionhead,
+.aq .tray {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.aq .bar {
+  min-height: 74px;
+  gap: 22px;
+}
+.aq .brand {
+  font-size: 30px;
+  font-weight: 750;
+  letter-spacing: -2px;
+}
+.aq .brand span {
+  background: var(--ink);
+  color: #daeea6;
+  border-radius: 11px;
+  padding: 7px;
+}
+.aq nav {
+  margin-left: 28px;
+}
+.aq nav a,
+.aq .plan,
+.aq select,
+.aq .actions button {
+  padding: 9px 16px;
+  font-size: 14px;
+  border-radius: 24px;
+  font-weight: 600;
+}
+.aq .active,
+.aq button[aria-pressed="true"] {
+  background: #e7f0e3;
+}
+.aq .plan,
+.aq select,
+.aq .actions button {
+  border: 1px solid var(--edge);
+  background: white;
+}
+.aq .plan {
+  margin-left: auto;
+}
+.aq main.wrap {
+  padding: 30px 0 52px;
+}
+.aq .hero {
+  display: grid;
+  grid-template-columns: 55% 45%;
+  border-radius: 22px;
+  background: #e6efdc;
+  overflow: hidden;
+}
+.aq .hero section {
+  padding: 32px 42px;
+}
+.aq .hero figure {
+  position: relative;
+  overflow: hidden;
+  border-radius: 110px 0 0 0;
+}
+.aq .hero img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.aq label {
+  font-size: 11px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.aq label i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: #49825f;
+  border-radius: 50%;
+  margin-right: 9px;
+}
+.aq h1,
+.aq h2,
+.aq h3 {
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.05em;
+}
+.aq h1 {
+  font-size: clamp(38px, 4vw, 60px);
+  margin: 12px 0;
+}
+.aq .hero h1 {
+  font-size: clamp(50px, 4.9vw, 76px);
+  line-height: 0.98;
+}
+.aq em {
+  font-family: Georgia, serif;
+  font-weight: normal;
+}
+.aq .hero p {
+  max-width: 370px;
+  margin: 16px 0 20px;
+}
+.aq .hero button {
+  background: var(--ink);
+  color: white;
+  border-radius: 30px;
+  min-height: 44px;
+  padding: 0 21px;
+}
+.aq .hero button * {
+  color: inherit;
+}
+.aq h2 {
+  font-size: 34px;
+  margin: 26px 0 8px;
+}
+.aq .sectionhead {
+  justify-content: space-between;
+  margin: 34px 0 20px;
+}
+.aq .sectionhead h2 {
+  margin-top: 5px;
+}
+.aq p,
+.aq small {
+  color: #485c54;
+}
+.aq .gridpaths {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.aq .path {
+  --tone: #e4efdc;
+  --accent: #426749;
+  background: white;
+  border: 1px solid var(--edge);
+  border-radius: 17px;
+  overflow: hidden;
+}
+.aq .ingenieur {
+  --tone: #eae7fa;
+  --accent: #5e5081;
+}
+.aq .dut {
+  --tone: #faecd8;
+  --accent: #84572c;
+}
+.aq .cap {
+  background: var(--tone);
+  color: var(--accent);
+  padding: 10px 20px;
+}
+.aq .cap b {
+  padding: 8px;
+  background: #ffffff89;
+  border-radius: 11px;
+}
+.aq .save {
+  margin-left: auto;
+  width: 44px;
+  height: 44px;
+  display: inline-grid;
+  place-items: center;
+}
+.aq .path section {
+  padding: 22px;
+}
+.aq h3 {
+  font-size: 25px;
+  margin-bottom: 6px;
+}
+.aq small {
+  margin-top: 4px;
+}
+.aq ol {
+  margin: 19px 0;
+  font-size: 14px;
+}
+.aq li {
+  position: relative;
+  padding: 3px 0 3px 22px;
+}
+.aq li:before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 50%;
+  height: 100%;
+  border-left: 1px solid var(--accent);
+}
+.aq li:last-child:before {
+  display: none;
+}
+.aq li:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 35%;
+  width: 9px;
+  height: 9px;
+  background: white;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+}
+.aq li:last-child:after {
+  background: var(--accent);
+}
+.aq .actions {
+  justify-content: space-between;
+  border-top: 1px solid var(--edge);
+  padding-top: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.aq .actions button {
+  padding: 8px 11px;
+}
+.aq .tray {
+  position: sticky;
+  top: 8px;
+  z-index: 4;
+  background: var(--ink);
+  color: white;
+  padding: 14px;
+  justify-content: space-between;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+.aq .tray a {
+  text-decoration: underline;
+}
+.aq footer {
+  border-top: 1px solid var(--edge);
+  padding: 20px 0;
+  font-weight: bold;
+}
+.aq footer span {
+  float: right;
+  font-size: 12px;
+  font-weight: 400;
+}
+.aq .row,
+.aq .comparison,
+.aq input[type="search"] {
+  background: white;
+  border: 1px solid var(--edge);
+  padding: 16px;
+  border-radius: 12px;
+  margin: 10px 0;
+  display: block;
+}
+.aq .row span {
+  display: block;
+}
+.aq input[type="search"] {
+  width: 100%;
+}
+.aq .comparison section {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--edge);
+}
+.aq .comparison section > div {
+  display: grid;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+.aq .comparison a {
+  text-decoration: underline;
+}
+.aq :focus-visible {
+  outline: 3px solid #28765b;
+  outline-offset: 2px;
+}
+.aq a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 850px) {
+  .aq .gridpaths {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .aq .wrap {
+    width: 92%;
+  }
+  .aq .bar {
+    flex-wrap: wrap;
+    gap: 7px 16px;
+    padding: 10px 0;
+  }
+  .aq nav {
+    order: 4;
+    margin: 0;
+    width: 100%;
+  }
+  .aq .hero {
+    grid-template-columns: 1fr;
+  }
+  .aq .hero figure {
+    display: none;
+  }
+  .aq .hero section {
+    padding: 24px;
+  }
+  .aq .sectionhead {
+    align-items: start;
+    flex-direction: column;
+  }
+  .aq .gridpaths {
+    grid-template-columns: 1fr;
+  }
+  .aq h2 {
+    font-size: 29px;
+  }
+  .aq main.wrap {
+    padding-top: 18px;
+  }
+  .aq .comparison {
+    font-size: 14px;
+  }
+  .aq .actions button,
+  .aq select {
+    min-height: 44px;
+  }
+}
+@media(max-width:640px){.aq .hero h1{font-size:clamp(33px,10vw,44px)}.aq .hero section{padding:20px}.aq .sectionhead h2{font-size:26px}.aq .sectionhead{margin-top:24px}}

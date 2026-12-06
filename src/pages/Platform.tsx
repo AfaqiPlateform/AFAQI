@@ -40,7 +40,7 @@ const SEUIL_MAX = 20;
 const SEUIL_STEP = 0.5;
 
 export default function Platform() {
-  const { schools: schoolsData, loading: schoolsLoading } = useSchools();
+  const { schools: schoolsData, loading: schoolsLoading, error, refetch } = useSchools();
 
   // UI
   const [activeView, setActiveView] = useState<'explore' | 'map'>('explore');
@@ -69,7 +69,7 @@ export default function Platform() {
         !searchQuery ||
         school.name.toLowerCase().includes(q) ||
         school.city.toLowerCase().includes(q) ||
-        school.filiere.toLowerCase().includes(q);
+        school.filiere.toLowerCase().includes(q) || school.programs.some(p=>p.toLowerCase().includes(q));
       const filiereMatch = !selectedFiliere || school.filiere === selectedFiliere;
       const cityMatch = !selectedCity || school.city === selectedCity;
       const bacTypeMatch = !selectedBacType || school.bacTypes.includes(selectedBacType);
@@ -149,7 +149,7 @@ export default function Platform() {
           </button>
 
           {/* View toggles */}
-          <div className="hidden sm:flex items-center bg-gray-100 rounded-lg p-0.5">
+          <div className="flex items-center bg-gray-100 rounded-lg p-0.5">
             <button
               onClick={() => setActiveView('explore')}
               className={`px-3 py-1.5 text-sm rounded-md transition-all ${
@@ -290,7 +290,7 @@ export default function Platform() {
             </div>
           </div>
 
-          {schoolsLoading ? (
+          {error ? <div role="alert">{error} <button onClick={()=>refetch()}>Réessayer</button></div> : schoolsLoading ? (
             <div className="flex items-center justify-center h-64">
               <div className="flex flex-col items-center gap-3">
                 <div className="w-8 h-8 border-2 border-[#004235] border-t-transparent rounded-full animate-spin" />
@@ -306,7 +306,7 @@ export default function Platform() {
                 style={{ height: '100%', width: '100%' }}
               >
                 <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
-                {filteredSchools.map((school) => (
+                {filteredSchools.filter(s => s.coordinates).map((school) => (
                   <Marker
                     key={school.id}
                     position={school.coordinates as LatLngExpression}
@@ -333,7 +333,7 @@ export default function Platform() {
                   style={{ height: '100%', width: '100%' }}
                 >
                   <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
-                  {filteredSchools.map((school) => (
+                  {filteredSchools.filter(s => s.coordinates).map((school) => (
                     <Marker
                       key={school.id}
                       position={school.coordinates as LatLngExpression}
@@ -451,7 +451,7 @@ export default function Platform() {
                     <div className="text-xs text-gray-500 mt-0.5">Seuil</div>
                   </div>
                   <div className="text-center p-3 bg-gray-50 rounded-lg">
-                    <div className="text-base font-bold text-[#004235]">{selectedSchool.students}</div>
+                    <div className="text-base font-bold text-[#004235]">{selectedSchool.students || '—'}</div>
                     <div className="text-xs text-gray-500 mt-0.5">Étudiants</div>
                   </div>
                   <div className="text-center p-3 bg-gray-50 rounded-lg">
@@ -552,7 +552,7 @@ export default function Platform() {
                 <div className="grid grid-cols-2 gap-3 text-sm">
                   <div className="p-3 bg-gray-50 rounded-lg">
                     <div className="text-xs text-gray-500">Fondée en</div>
-                    <div className="font-semibold text-gray-900">{selectedSchool.founded}</div>
+                    <div className="font-semibold text-gray-900">{selectedSchool.founded || '—'}</div>
                   </div>
                   <div className="p-3 bg-gray-50 rounded-lg">
                     <div className="text-xs text-gray-500">Salaire moyen</div>
